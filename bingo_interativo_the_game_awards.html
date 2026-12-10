@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bingo — The Game Awards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            tga: {
+              bg: '#0a0b0e',
+              card: '#14161c',
+              cardHover: '#1a1d26',
+              border: '#262936',
+              gold: '#d4af37',
+              goldLight: '#e5c76b',
+              goldDim: 'rgba(212, 175, 55, 0.14)',
+              goldBingo: 'rgba(212, 175, 55, 0.24)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-tga-bg text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-tga-gold/30 selection:text-white">
+
+  <!-- Cabeçalho Principal -->
+  <header class="w-full border-b border-tga-border bg-tga-bg/90 backdrop-blur-md sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-tga-gold">
+          Edição Especial
+        </p>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-white">
+          THE GAME AWARDS <span class="font-normal text-zinc-400">BINGO</span>
+        </h1>
+      </div>
+
+      <!-- Contadores de Progresso -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-tga-card border border-tga-border rounded-lg px-3 py-1.5 flex items-center gap-2">
+          <span class="text-xs text-zinc-400">Marcados</span>
+          <span id="markedCount" class="text-sm font-semibold text-white tabular-nums">1/25</span>
+        </div>
+        <div id="bingoBadge" class="bg-tga-card border border-tga-border rounded-lg px-3 py-1.5 flex items-center gap-2 transition-colors duration-300">
+          <span class="text-xs text-zinc-400">Bingos</span>
+          <span id="bingoCount" class="text-sm font-semibold text-tga-gold tabular-nums">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-2 sm:px-6 py-5 sm:py-8 flex flex-col gap-5 sm:gap-6">
+
+    <!-- Barra de Identificação do Jogador e Ações -->
+    <section class="bg-tga-card border border-tga-border rounded-xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+      <!-- Campo de Nome (Seed) -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 flex-1">
+        <label for="playerNameInput" class="text-xs font-medium uppercase tracking-wider text-zinc-400 whitespace-nowrap">
+          Jogador
+        </label>
+        <div class="relative flex-1 max-w-xs">
+          <input
+            id="playerNameInput"
+            type="text"
+            maxlength="32"
+            placeholder="Digite seu nome..."
+            autocomplete="off"
+            class="w-full bg-tga-bg border border-tga-border rounded-lg px-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-tga-gold transition-colors"
+          />
+        </div>
+        <span id="seedInfo" class="text-[11px] text-zinc-500 hidden sm:inline">
+          Cartela única gerada pelo nome
+        </span>
+      </div>
+
+      <!-- Botões de Ação Discretos -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="btnShuffle"
+          type="button"
+          title="Gerar uma nova ordem para sua cartela"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          Embaralhar
+        </button>
+
+        <button
+          id="btnClear"
+          type="button"
+          title="Desmarcar todos os quadrados"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"></path>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+          </svg>
+          Limpar
+        </button>
+
+        <button
+          id="btnEdit"
+          type="button"
+          title="Editar os 24 itens do bingo"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          Editar itens
+        </button>
+
+        <button
+          id="btnCopyLink"
+          type="button"
+          title="Copiar link com o seu nome"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-tga-gold hover:border-tga-gold/50 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          Copiar link
+        </button>
+
+        <button
+          id="btnCopySummary"
+          type="button"
+          title="Copiar resumo em texto para WhatsApp ou Discord"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-gold/15 border border-tga-gold/40 text-tga-goldLight hover:bg-tga-gold/25 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Resumo
+        </button>
+      </div>
+    </section>
+
+    <!-- Tabuleiro 5x5 -->
+    <section aria-label="Cartela de Bingo 5 por 5" class="w-full">
+      <div id="bingoGrid" class="grid grid-cols-5 gap-1.5 sm:gap-2.5 md:gap-3 w-full">
+        <!-- Células renderizadas via JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé Discreto -->
+  <footer class="w-full max-w-4xl mx-auto px-4 py-6 text-center text-xs text-zinc-600">
+    Progresso salvo automaticamente neste navegador. Cada nome gera uma cartela exclusiva.
+  </footer>
+
+  <!-- Modal: Confirmação para Limpar Marcações -->
+  <div id="clearModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="bg-tga-card border border-tga-border rounded-xl max-w-sm w-full p-5 shadow-2xl">
+      <h2 id="clearModalTitle" class="text-base font-semibold text-white mb-2">Limpar marcações?</h2>
+      <p class="text-sm text-zinc-400 mb-5">
+        Todos os quadrados marcados na cartela atual serão desmarcados, exceto o espaço livre central.
+      </p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btnCancelClear" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-white transition-colors cursor-pointer">
+          Cancelar
+        </button>
+        <button id="btnConfirmClear" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-tga-gold text-tga-bg font-semibold hover:bg-tga-goldLight transition-colors cursor-pointer">
+          Limpar tudo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Editar os 24 Itens -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="bg-tga-card border border-tga-border rounded-xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-tga-border flex items-center justify-between">
+        <div>
+          <h2 id="editModalTitle" class="text-base font-semibold text-white">Editar itens do Bingo</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Personalize os 24 itens. O centro permanece fixo como "WORLD PREMIERE".</p>
+        </div>
+        <button id="btnCloseEdit" type="button" aria-label="Fechar" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-tga-bg transition-colors cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="editItemsContainer" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Inputs gerados dinamicamente -->
+      </div>
+
+      <div class="px-5 py-4 border-t border-tga-border flex flex-wrap items-center justify-between gap-2">
+        <button id="btnResetDefaultItems" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-transparent hover:border-tga-border transition-colors cursor-pointer">
+          Restaurar padrão
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelEdit" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-white transition-colors cursor-pointer">
+            Cancelar
+          </button>
+          <button id="btnSaveEdit" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-tga-gold text-tga-bg hover:bg-tga-goldLight transition-colors cursor-pointer">
+            Salvar alterações
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificação Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastText" class="bg-zinc-900 border border-tga-gold/50 text-zinc-100 text-xs font-medium px-4 py-2.5 rounded-lg shadow-xl">
+      Ação concluída
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTES E DADOS PADRÃO
+      // =========================================================================
+      const STORAGE_KEY = 'tga_bingo_state_v1';
+      const CENTER_INDEX = 12; // Posição central do grid 5x5 (0 a 24)
+
+      const DEFAULT_ITEMS = [
+        'Bloodborne 2',
+        'Novo Jogo Fromsoftware',
+        'Trailer de Gameplay Divinity 4',
+        'Trailer de Gameplay The Witcher 4',
+        'Trailer de Gameplay Persona 6',
+        'Teaser Jogo Onde você é um Rato',
+        'DLC Resident Evil Requiem',
+        'Dark Souls 2 Deluxe Remastered',
+        'Dark Souls Kart',
+        'Jogo novo de D&D',
+        'FF17',
+        'FF 7 Parte 3',
+        'Trailer filme Elden ring',
+        'Momento celebridade',
+        'Muppets',
+        'Momento A Indústria dos Games está mudando',
+        'Momento de silêncio para a Bioware',
+        'Jogo sekiro-like',
+        'Jogo Mihoyo',
+        'Half-Life 3',
+        'Spyro novo',
+        'Remake de franquia antiga',
+        'Gta 6 ganhando tudo',
+        'Hideo Kojima no palco'
+      ];
+
+      // Todas as 12 linhas vencedoras possíveis em um tabuleiro 5x5
+      const WINNING_LINES = [
+        // Linhas horizontais
+        [0, 1, 2, 3, 4],
+        [5, 6, 7, 8, 9],
+        [10, 11, 12, 13, 14],
+        [15, 16, 17, 18, 19],
+        [20, 21, 22, 23, 24],
+        // Colunas verticais
+        [0, 5, 10, 15, 20],
+        [1, 6, 11, 16, 21],
+        [2, 7, 12, 17, 22],
+        [3, 8, 13, 18, 23],
+        [4, 9, 14, 19, 24],
+        // Diagonais
+        [0, 6, 12, 18, 24],
+        [4, 8, 12, 16, 20]
+      ];
+
+      // =========================================================================
+      // 2. ESTADO DA APLICAÇÃO
+      // =========================================================================
+      let state = {
+        playerName: 'Jogador 1',
+        items: [...DEFAULT_ITEMS],
+        // Mapeia chave normalizada do jogador -> { salt: number, marked: number[] (índices dos itens de 0..23) }
+        players: {}
+      };
+
+      // Ordem atual das 25 células: cada célula contém { type: 'free' | 'item', itemIndex?: number, label: string }
+      let currentBoard = [];
+      let toastTimer = null;
+
+      // =========================================================================
+      // 3. ELEMENTOS DO DOM
+      // =========================================================================
+      const dom = {
+        grid: document.getElementById('bingoGrid'),
+        playerNameInput: document.getElementById('playerNameInput'),
+        markedCount: document.getElementById('markedCount'),
+        bingoCount: document.getElementById('bingoCount'),
+        bingoBadge: document.getElementById('bingoBadge'),
+        btnShuffle: document.getElementById('btnShuffle'),
+        btnClear: document.getElementById('btnClear'),
+        btnEdit: document.getElementById('btnEdit'),
+        btnCopyLink: document.getElementById('btnCopyLink'),
+        btnCopySummary: document.getElementById('btnCopySummary'),
+        // Modal Limpar
+        clearModal: document.getElementById('clearModal'),
+        btnCancelClear: document.getElementById('btnCancelClear'),
+        btnConfirmClear: document.getElementById('btnConfirmClear'),
+        // Modal Editar
+        editModal: document.getElementById('editModal'),
+        editItemsContainer: document.getElementById('editItemsContainer'),
+        btnCloseEdit: document.getElementById('btnCloseEdit'),
+        btnCancelEdit: document.getElementById('btnCancelEdit'),
+        btnSaveEdit: document.getElementById('btnSaveEdit'),
+        btnResetDefaultItems: document.getElementById('btnResetDefaultItems'),
+        // Toast
+        toast: document.getElementById('toast'),
+        toastText: document.getElementById('toastText')
+      };
+
+      // =========================================================================
+      // 4. PRNG DETERMINÍSTICO (xmur3 + mulberry32)
+      // =========================================================================
+      function xmur3(str) {
+        let h = 1779033703 ^ str.length;
+        for (let i = 0; i < str.length; i++) {
+          h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+          h = (h << 13) | (h >>> 19);
+        }
+        return function () {
+          h = Math.imul(h ^ (h >>> 16), 2246822507);
+          h = Math.imul(h ^ (h >>> 13), 3266489909);
+          return (h ^= h >>> 16) >>> 0;
+        };
+      }
+
+      function mulberry32(a) {
+        return function () {
+          let t = (a += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Embaralhamento Fisher-Yates usando o gerador determinístico
+      function deterministicShuffle(array, seedString) {
+        const seedFn = xmur3(seedString);
+        const rand = mulberry32(seedFn());
+        const result = [...array];
+        for (let i = result.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [result[i], result[j]] = [result[j], result[i]];
+        }
+        return result;
+      }
+
+      // =========================================================================
+      // 5. PERSISTÊNCIA E GERENCIAMENTO DE JOGADOR
+      // =========================================================================
+      function getPlayerKey(name) {
+        const cleaned = (name || '').trim().toLowerCase();
+        return cleaned || 'padrao';
+      }
+
+      function getCurrentPlayerData() {
+        const key = getPlayerKey(state.playerName);
+        if (!state.players[key]) {
+          state.players[key] = { salt: 0, marked: [] };
+        }
+        return state.players[key];
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Erro ao salvar no localStorage:', err);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (typeof parsed.playerName === 'string') {
+                state.playerName = parsed.playerName;
+              }
+              if (Array.isArray(parsed.items) && parsed.items.length === 24) {
+                state.items = parsed.items.map((item, idx) =>
+                  typeof item === 'string' && item.trim() ? item.trim() : DEFAULT_ITEMS[idx]
+                );
+              }
+              if (parsed.players && typeof parsed.players === 'object') {
+                state.players = parsed.players;
+              }
+            }
+          }
+        } catch (err) {
+          console.error('Erro ao carregar do localStorage:', err);
+        }
+
+        // Verifica parâmetro ?player= na URL para facilitar compartilhamento
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const urlPlayer = params.get('player');
+          const urlSalt = params.get('s');
+          if (urlPlayer && urlPlayer.trim()) {
+            state.playerName = urlPlayer.trim().slice(0, 32);
+            const pData = getCurrentPlayerData();
+            if (urlSalt !== null && !isNaN(parseInt(urlSalt, 10))) {
+              pData.salt = Math.max(0, parseInt(urlSalt, 10));
+            }
+            saveState();
+          }
+        } catch (err) {
+          // Ignora erro de URL se ambiente restringir
+        }
+      }
+
+      // =========================================================================
+      // 6. LÓGICA DO TABULEIRO E DETECÇÃO DE BINGO
+      // =========================================================================
+      function buildBoard() {
+        const key = getPlayerKey(state.playerName);
+        const playerData = getCurrentPlayerData();
+        const seedString = `tga-bingo::${key}::v${playerData.salt}`;
+
+        // Embaralha os índices 0..23
+        const indices = Array.from({ length: 24 }, (_, i) => i);
+        const shuffledIndices = deterministicShuffle(indices, seedString);
+
+        currentBoard = [];
+        let ptr = 0;
+        for (let pos = 0; pos < 25; pos++) {
+          if (pos === CENTER_INDEX) {
+            currentBoard.push({
+              type: 'free',
+              label: 'WORLD PREMIERE',
+              sublabel: 'FREE'
+            });
+          } else {
+            const itemIndex = shuffledIndices[ptr++];
+            currentBoard.push({
+              type: 'item',
+              itemIndex: itemIndex,
+              label: state.items[itemIndex]
+            });
+          }
+        }
+      }
+
+      function isPositionMarked(pos) {
+        if (pos === CENTER_INDEX) return true;
+        const cell = currentBoard[pos];
+        if (!cell || cell.type !== 'item') return false;
+        const playerData = getCurrentPlayerData();
+        return playerData.marked.includes(cell.itemIndex);
+      }
+
+      function calculateBingos() {
+        const completedLines = [];
+        const winningPositions = new Set();
+
+        for (const line of WINNING_LINES) {
+          if (line.every((pos) => isPositionMarked(pos))) {
+            completedLines.push(line);
+            line.forEach((pos) => winningPositions.add(pos));
+          }
+        }
+
+        return {
+          count: completedLines.length,
+          winningPositions
+        };
+      }
+
+      // =========================================================================
+      // 7. RENDERIZAÇÃO DA INTERFACE
+      // =========================================================================
+      function renderBoard() {
+        buildBoard();
+        const { count: bingoCount, winningPositions } = calculateBingos();
+        let markedTotal = 0;
+
+        dom.grid.innerHTML = '';
+
+        currentBoard.forEach((cell, pos) => {
+          const marked = isPositionMarked(pos);
+          const isBingoCell = winningPositions.has(pos);
+          if (marked) markedTotal++;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.pos = String(pos);
+          btn.setAttribute('aria-pressed', String(marked));
+
+          // Classes base responsivas para celular e desktop
+          let classes = [
+            'relative',
+            'group',
+            'flex',
+            'flex-col',
+            'items-center',
+            'justify-center',
+            'text-center',
+            'rounded-lg',
+            'sm:rounded-xl',
+            'p-1.5',
+            'sm:p-2.5',
+            'md:p-3',
+            'min-h-[72px]',
+            'sm:min-h-[104px]',
+            'md:aspect-square',
+            'border',
+            'transition-all',
+            'duration-200',
+            'select-none',
+            'focus:outline-none',
+            'focus:ring-1',
+            'focus:ring-tga-gold'
+          ];
+
+          if (cell.type === 'free') {
+            classes.push('cursor-default');
+            if (isBingoCell) {
+              classes.push(
+                'bg-tga-goldBingo',
+                'border-tga-gold',
+                'shadow-[0_0_18px_rgba(212,175,55,0.22)]'
+              );
+            } else {
+              classes.push('bg-tga-goldDim', 'border-tga-gold/70');
+            }
+          } else {
+            classes.push('cursor-pointer', 'active:scale-[0.98]');
+            if (isBingoCell) {
+              classes.push(
+                'bg-tga-goldBingo',
+                'border-tga-gold',
+                'text-white',
+                'shadow-[0_0_16px_rgba(212,175,55,0.2)]'
+              );
+            } else if (marked) {
+              classes.push(
+                'bg-tga-goldDim',
+                'border-tga-gold/80',
+                'text-zinc-100'
+              );
+            } else {
+              classes.push(
+                'bg-tga-card',
+                'border-tga-border',
+                'text-zinc-300',
+                'hover:bg-tga-cardHover',
+                'hover:border-zinc-500',
+                'hover:text-white'
+              );
+            }
+          }
+
+          btn.className = classes.join(' ');
+
+          // Conteúdo da célula
+          if (cell.type === 'free') {
+            btn.innerHTML = `
+              <span class="text-[9px] sm:text-xs md:text-sm font-bold tracking-wider text-tga-goldLight leading-tight">
+                WORLD<br class="sm:hidden" /> PREMIERE
+              </span>
+              <span class="mt-1 text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-tga-gold/90 px-1.5 py-0.5 rounded bg-tga-bg/60 border border-tga-gold/30">
+                FREE
+              </span>
+            `;
+          } else {
+            // Ícone discreto de check no canto superior direito quando marcado
+            const checkIcon = marked
+              ? `<span class="absolute top-1 right-1 sm:top-2 sm:right-2 text-tga-gold" aria-hidden="true">
+                   <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+                     <polyline points="20 6 9 17 4 12"></polyline>
+                   </svg>
+                 </span>`
+              : '';
+
+            const textSpan = document.createElement('span');
+            textSpan.className =
+              'text-[10px] sm:text-xs md:text-[13px] font-medium leading-tight break-words w-full';
+            textSpan.textContent = cell.label;
+
+            btn.innerHTML = checkIcon;
+            btn.appendChild(textSpan);
+
+            btn.addEventListener('click', () => toggleCell(cell.itemIndex));
+          }
+
+          dom.grid.appendChild(btn);
+        });
+
+        // Atualiza contadores no cabeçalho
+        dom.markedCount.textContent = `${markedTotal}/25`;
+        dom.bingoCount.textContent = String(bingoCount);
+
+        if (bingoCount > 0) {
+          dom.bingoBadge.classList.remove('border-tga-border', 'bg-tga-card');
+          dom.bingoBadge.classList.add('border-tga-gold/70', 'bg-tga-goldDim');
+        } else {
+          dom.bingoBadge.classList.add('border-tga-border', 'bg-tga-card');
+          dom.bingoBadge.classList.remove('border-tga-gold/70', 'bg-tga-goldDim');
+        }
+      }
+
+      // =========================================================================
+      // 8. AÇÕES DO USUÁRIO
+      // =========================================================================
+      function toggleCell(itemIndex) {
+        const playerData = getCurrentPlayerData();
+        const idx = playerData.marked.indexOf(itemIndex);
+        if (idx === -1) {
+          playerData.marked.push(itemIndex);
+        } else {
+          playerData.marked.splice(idx, 1);
+        }
+        saveState();
+        renderBoard();
+      }
+
+      function handleShuffle() {
+        const playerData = getCurrentPlayerData();
+        playerData.salt += 1;
+        saveState();
+        renderBoard();
+        showToast('Cartela embaralhada novamente');
+      }
+
+      function handleConfirmClear() {
+        const playerData = getCurrentPlayerData();
+        playerData.marked = [];
+        saveState();
+        closeClearModal();
+        renderBoard();
+        showToast('Marcações limpas');
+      }
+
+      function copyTextFallback(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      function handleCopyLink() {
+        const name = (state.playerName || 'Jogador 1').trim();
+        const playerData = getCurrentPlayerData();
+        let shareUrl = '';
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('player', name);
+          if (playerData.salt > 0) {
+            url.searchParams.set('s', String(playerData.salt));
+          } else {
+            url.searchParams.delete('s');
+          }
+          shareUrl = url.toString();
+        } catch (err) {
+          shareUrl = `?player=${encodeURIComponent(name)}`;
+        }
+
+        if (copyTextFallback(shareUrl)) {
+          showToast(`Link de "${name}" copiado`);
+        } else {
+          showToast('Não foi possível copiar o link');
+        }
+      }
+
+      function handleCopySummary() {
+        const name = (state.playerName || 'Jogador 1').trim();
+        const { count: bingoCount } = calculateBingos();
+        let markedTotal = 0;
+
+        // Monta uma matriz 5x5 minimalista em texto para Discord/WhatsApp
+        let gridText = '';
+        for (let r = 0; r < 5; r++) {
+          let row = '';
+          for (let c = 0; c < 5; c++) {
+            const pos = r * 5 + c;
+            const marked = isPositionMarked(pos);
+            if (marked) markedTotal++;
+            row += marked ? '🟨' : '⬛';
+          }
+          gridText += row + '\n';
+        }
+
+        const summary = [
+          `THE GAME AWARDS BINGO — ${name}`,
+          `Marcados: ${markedTotal}/25 | Bingos: ${bingoCount}`,
+          '',
+          gridText.trim()
+        ].join('\n');
+
+        if (copyTextFallback(summary)) {
+          showToast('Resumo copiado para a área de transferência');
+        } else {
+          showToast('Não foi possível copiar o resumo');
+        }
+      }
+
+      // =========================================================================
+      // 9. MODAIS E TOAST
+      // =========================================================================
+      function openClearModal() {
+        dom.clearModal.classList.remove('hidden');
+        dom.clearModal.classList.add('flex');
+      }
+
+      function closeClearModal() {
+        dom.clearModal.classList.add('hidden');
+        dom.clearModal.classList.remove('flex');
+      }
+
+      function openEditModal() {
+        dom.editItemsContainer.innerHTML = '';
+        state.items.forEach((item, index) => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'flex items-center gap-2';
+
+          const num = document.createElement('span');
+          num.className = 'text-xs font-mono text-zinc-500 w-6 text-right shrink-0';
+          num.textContent = `${index + 1}.`;
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.value = item;
+          input.maxLength = 60;
+          input.dataset.index = String(index);
+          input.className =
+            'w-full bg-tga-bg border border-tga-border rounded-lg px-3 py-1.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-tga-gold transition-colors';
+
+          wrapper.appendChild(num);
+          wrapper.appendChild(input);
+          dom.editItemsContainer.appendChild(wrapper);
+        });
+
+        dom.editModal.classList.remove('hidden');
+        dom.editModal.classList.add('flex');
+      }
+
+      function closeEditModal() {
+        dom.editModal.classList.add('hidden');
+        dom.editModal.classList.remove('flex');
+      }
+
+      function handleSaveEdit() {
+        const inputs = dom.editItemsContainer.querySelectorAll('input[data-index]');
+        const updated = [];
+        inputs.forEach((input, idx) => {
+          const val = input.value.trim();
+          updated.push(val || DEFAULT_ITEMS[idx]);
+        });
+
+        if (updated.length === 24) {
+          state.items = updated;
+          saveState();
+          renderBoard();
+          closeEditModal();
+          showToast('Lista de itens atualizada');
+        }
+      }
+
+      function handleResetDefaultItems() {
+        const inputs = dom.editItemsContainer.querySelectorAll('input[data-index]');
+        inputs.forEach((input, idx) => {
+          input.value = DEFAULT_ITEMS[idx];
+        });
+        showToast('Itens padrão preenchidos (clique em Salvar)');
+      }
+
+      function showToast(message) {
+        dom.toastText.textContent = message;
+        dom.toast.classList.remove('opacity-0');
+        dom.toast.classList.add('opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          dom.toast.classList.remove('opacity-100');
+          dom.toast.classList.add('opacity-0');
+        }, 2200);
+      }
+
+      // =========================================================================
+      // 10. EVENTOS E INICIALIZAÇÃO
+      // =========================================================================
+      function bindEvents() {
+        dom.playerNameInput.addEventListener('input', (e) => {
+          state.playerName = e.target.value;
+          saveState();
+          renderBoard();
+        });
+
+        dom.btnShuffle.addEventListener('click', handleShuffle);
+        dom.btnClear.addEventListener('click', openClearModal);
+        dom.btnEdit.addEventListener('click', openEditModal);
+        dom.btnCopyLink.addEventListener('click', handleCopyLink);
+        dom.btnCopySummary.addEventListener('click', handleCopySummary);
+
+        // Eventos Modal Limpar
+        dom.btnCancelClear.addEventListener('click', closeClearModal);
+        dom.btnConfirmClear.addEventListener('click', handleConfirmClear);
+        dom.clearModal.addEventListener('click', (e) => {
+          if (e.target === dom.clearModal) closeClearModal();
+        });
+
+        // Eventos Modal Editar
+        dom.btnCloseEdit.addEventListener('click', closeEditModal);
+        dom.btnCancelEdit.addEventListener('click', closeEditModal);
+        dom.btnSaveEdit.addEventListener('click', handleSaveEdit);
+        dom.btnResetDefaultItems.addEventListener('click', handleResetDefaultItems);
+        dom.editModal.addEventListener('click', (e) => {
+          if (e.target === dom.editModal) closeEditModal();
+        });
+
+        // Fechar modais com ESC
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeClearModal();
+            closeEditModal();
+          }
+        });
+      }
+
+      function init() {
+        loadState();
+        dom.playerNameInput.value = state.playerName;
+        bindEvents();
+        renderBoard();
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
