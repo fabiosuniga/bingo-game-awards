@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -32,6 +33,50 @@
       }
     };
   </script>
+  <style>
+    /* Regras de impressão para fallback caso o jsPDF não carregue ou o usuário use Ctrl+P */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      header {
+        position: static !important;
+        background: #ffffff !important;
+        border-bottom: 2px solid #d4af37 !important;
+      }
+      header h1,
+      header p,
+      #markedCount,
+      #bingoCount {
+        color: #111827 !important;
+      }
+      .no-print,
+      footer,
+      #toast,
+      #clearModal,
+      #editModal {
+        display: none !important;
+      }
+      #bingoGrid {
+        gap: 6px !important;
+      }
+      #bingoGrid button {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1.5px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        min-height: 95px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      #bingoGrid button[aria-pressed="true"] {
+        background: #fef9e7 !important;
+        border-color: #d4af37 !important;
+        font-weight: 600 !important;
+      }
+    }
+  </style>
 </head>
 <body class="bg-tga-bg text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-tga-gold/30 selection:text-white">
 
@@ -65,29 +110,27 @@
   <main class="flex-1 w-full max-w-4xl mx-auto px-2 sm:px-6 py-5 sm:py-8 flex flex-col gap-5 sm:gap-6">
 
     <!-- Barra de Identificação do Jogador e Ações -->
-    <section class="bg-tga-card border border-tga-border rounded-xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-      <!-- Campo de Nome (Seed) -->
-      <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 flex-1">
-        <label for="playerNameInput" class="text-xs font-medium uppercase tracking-wider text-zinc-400 whitespace-nowrap">
+    <section class="no-print bg-tga-card border border-tga-border rounded-xl p-4 flex flex-col gap-4">
+      <!-- Linha Superior: Campo de Nome (Seed) com largura confortável -->
+      <div class="flex flex-wrap items-center gap-3">
+        <label for="playerNameInput" class="text-xs font-semibold uppercase tracking-wider text-zinc-400 shrink-0">
           Jogador
         </label>
-        <div class="relative flex-1 max-w-xs">
-          <input
-            id="playerNameInput"
-            type="text"
-            maxlength="32"
-            placeholder="Digite seu nome..."
-            autocomplete="off"
-            class="w-full bg-tga-bg border border-tga-border rounded-lg px-3 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-tga-gold transition-colors"
-          />
-        </div>
-        <span id="seedInfo" class="text-[11px] text-zinc-500 hidden sm:inline">
+        <input
+          id="playerNameInput"
+          type="text"
+          maxlength="32"
+          placeholder="Digite seu nome..."
+          autocomplete="off"
+          class="flex-[1_1_220px] min-w-[220px] max-w-[320px] bg-tga-bg border border-tga-border rounded-lg px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-tga-gold focus:ring-1 focus:ring-tga-gold/40 transition-colors"
+        />
+        <span id="seedInfo" class="text-xs text-zinc-500">
           Cartela única gerada pelo nome
         </span>
       </div>
 
-      <!-- Botões de Ação Discretos -->
-      <div class="flex flex-wrap items-center gap-2">
+      <!-- Linha Inferior: Botões de Ação -->
+      <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-tga-border/70">
         <button
           id="btnShuffle"
           type="button"
@@ -156,6 +199,21 @@
           </svg>
           Resumo
         </button>
+
+        <button
+          id="btnExportPDF"
+          type="button"
+          title="Exportar cartela atual em formato PDF (A4)"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-gold/50 text-tga-goldLight hover:bg-tga-gold/15 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 18 15 15"></polyline>
+          </svg>
+          Exportar PDF
+        </button>
       </div>
     </section>
 
@@ -197,7 +255,7 @@
       <div class="px-5 py-4 border-b border-tga-border flex items-center justify-between">
         <div>
           <h2 id="editModalTitle" class="text-base font-semibold text-white">Editar itens do Bingo</h2>
-          <p class="text-xs text-zinc-400 mt-0.5">Personalize os 24 itens. O centro permanece fixo como "WORLD PREMIERE".</p>
+          <p class="text-xs text-zinc-400 mt-0.5">Personalize os 24 itens. O centro permanece fixo como "Capivarinhas Bingus".</p>
         </div>
         <button id="btnCloseEdit" type="button" aria-label="Fechar" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-tga-bg transition-colors cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -268,7 +326,7 @@
         'Spyro novo',
         'Remake de franquia antiga',
         'Gta 6 ganhando tudo',
-        'Hideo Kojima no palco'
+        'World Premiere surpresa'
       ];
 
       // Todas as 12 linhas vencedoras possíveis em um tabuleiro 5x5
@@ -318,6 +376,7 @@
         btnEdit: document.getElementById('btnEdit'),
         btnCopyLink: document.getElementById('btnCopyLink'),
         btnCopySummary: document.getElementById('btnCopySummary'),
+        btnExportPDF: document.getElementById('btnExportPDF'),
         // Modal Limpar
         clearModal: document.getElementById('clearModal'),
         btnCancelClear: document.getElementById('btnCancelClear'),
@@ -454,8 +513,7 @@
           if (pos === CENTER_INDEX) {
             currentBoard.push({
               type: 'free',
-              label: 'WORLD PREMIERE',
-              sublabel: 'FREE'
+              label: 'Capivarinhas Bingus'
             });
           } else {
             const itemIndex = shuffledIndices[ptr++];
@@ -582,11 +640,8 @@
           // Conteúdo da célula
           if (cell.type === 'free') {
             btn.innerHTML = `
-              <span class="text-[9px] sm:text-xs md:text-sm font-bold tracking-wider text-tga-goldLight leading-tight">
-                WORLD<br class="sm:hidden" /> PREMIERE
-              </span>
-              <span class="mt-1 text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-tga-gold/90 px-1.5 py-0.5 rounded bg-tga-bg/60 border border-tga-gold/30">
-                FREE
+              <span class="text-[11px] sm:text-xs md:text-sm font-bold tracking-wide text-tga-goldLight leading-tight">
+                Capivarinhas<br />Bingus
               </span>
             `;
           } else {
@@ -733,6 +788,160 @@
         }
       }
 
+      function handleExportPDF() {
+        // Fallback automático para impressão nativa caso o jsPDF não esteja disponível
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Abrindo janela de impressão...');
+          window.print();
+          return;
+        }
+
+        try {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+          const pageWidth = doc.internal.pageSize.getWidth(); // 210mm
+          const margin = 14;
+          const name = (state.playerName || 'Jogador 1').trim();
+          const { count: bingoCount, winningPositions } = calculateBingos();
+
+          let markedTotal = 0;
+          for (let i = 0; i < 25; i++) {
+            if (isPositionMarked(i)) markedTotal++;
+          }
+
+          // Cabeçalho escuro estilizado
+          doc.setFillColor(10, 11, 14);
+          doc.rect(0, 0, pageWidth, 38, 'F');
+
+          doc.setDrawColor(212, 175, 55);
+          doc.setLineWidth(0.8);
+          doc.line(0, 38, pageWidth, 38);
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9);
+          doc.setTextColor(212, 175, 55);
+          doc.text('EDIÇÃO ESPECIAL', margin, 13);
+
+          doc.setFontSize(18);
+          doc.setTextColor(255, 255, 255);
+          doc.text('THE GAME AWARDS — BINGO', margin, 22);
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10.5);
+          doc.setTextColor(212, 212, 216);
+          doc.text(`Jogador: ${name}`, margin, 31);
+
+          doc.setFont('helvetica', 'bold');
+          doc.setTextColor(229, 199, 107);
+          doc.text(
+            `Marcados: ${markedTotal}/25   |   Bingos: ${bingoCount}`,
+            pageWidth - margin,
+            31,
+            { align: 'right' }
+          );
+
+          // Dimensões da grade 5x5
+          const gridSize = pageWidth - margin * 2; // 182mm
+          const gap = 2.5;
+          const cellSize = (gridSize - gap * 4) / 5;
+          const startY = 48;
+
+          currentBoard.forEach((cell, pos) => {
+            const row = Math.floor(pos / 5);
+            const col = pos % 5;
+            const x = margin + col * (cellSize + gap);
+            const y = startY + row * (cellSize + gap);
+
+            const marked = isPositionMarked(pos);
+            const isBingoCell = winningPositions.has(pos);
+
+            // Fundo e borda da célula
+            if (cell.type === 'free') {
+              doc.setFillColor(250, 241, 210);
+              doc.setDrawColor(212, 175, 55);
+              doc.setLineWidth(0.8);
+            } else if (isBingoCell) {
+              doc.setFillColor(248, 236, 195);
+              doc.setDrawColor(196, 155, 32);
+              doc.setLineWidth(0.75);
+            } else if (marked) {
+              doc.setFillColor(253, 248, 232);
+              doc.setDrawColor(212, 175, 55);
+              doc.setLineWidth(0.6);
+            } else {
+              doc.setFillColor(255, 255, 255);
+              doc.setDrawColor(203, 213, 225);
+              doc.setLineWidth(0.35);
+            }
+
+            doc.roundedRect(x, y, cellSize, cellSize, 2.2, 2.2, 'FD');
+
+            // Conteúdo da célula
+            if (cell.type === 'free') {
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(9.5);
+              doc.setTextColor(140, 105, 10);
+              const lines = doc.splitTextToSize('Capivarinhas Bingus', cellSize - 5);
+              const lineHeight = 4.2;
+              const textBlockHeight = lines.length * lineHeight;
+              const textStartY = y + (cellSize - textBlockHeight) / 2 + 3;
+              doc.text(lines, x + cellSize / 2, textStartY, {
+                align: 'center'
+              });
+            } else {
+              // Indicador de marcado no canto superior direito
+              if (marked) {
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(7.5);
+                doc.setTextColor(180, 138, 20);
+                doc.text('[X]', x + cellSize - 2.5, y + 5, { align: 'right' });
+              }
+
+              doc.setFont('helvetica', marked ? 'bold' : 'normal');
+              doc.setFontSize(8.5);
+              doc.setTextColor(24, 24, 27);
+
+              const lines = doc.splitTextToSize(cell.label, cellSize - 5);
+              const lineHeight = 3.8;
+              const textBlockHeight = lines.length * lineHeight;
+              const textStartY = y + (cellSize - textBlockHeight) / 2 + 2.8;
+
+              doc.text(lines, x + cellSize / 2, textStartY, {
+                align: 'center'
+              });
+            }
+          });
+
+          // Rodapé do PDF
+          const footerY = startY + gridSize + 12;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8);
+          doc.setTextColor(113, 113, 122);
+          doc.text(
+            'Gerado no Bingo Interativo — The Game Awards',
+            pageWidth / 2,
+            footerY,
+            { align: 'center' }
+          );
+
+          // Nome de arquivo seguro
+          const safeName = name
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '') || 'jogador';
+
+          doc.save(`bingo-tga-${safeName}.pdf`);
+          showToast(`PDF "bingo-tga-${safeName}.pdf" exportado`);
+        } catch (err) {
+          console.error('Erro ao gerar PDF:', err);
+          showToast('Erro no jsPDF — abrindo impressão...');
+          window.print();
+        }
+      }
+
       // =========================================================================
       // 9. MODAIS E TOAST
       // =========================================================================
@@ -829,6 +1038,7 @@
         dom.btnEdit.addEventListener('click', openEditModal);
         dom.btnCopyLink.addEventListener('click', handleCopyLink);
         dom.btnCopySummary.addEventListener('click', handleCopySummary);
+        dom.btnExportPDF.addEventListener('click', handleExportPDF);
 
         // Eventos Modal Limpar
         dom.btnCancelClear.addEventListener('click', closeClearModal);
