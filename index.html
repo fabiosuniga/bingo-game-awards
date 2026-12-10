@@ -213,7 +213,7 @@
 
   <!-- Rodapé Discreto -->
   <footer class="w-full max-w-4xl mx-auto px-4 py-5 text-center text-xs text-zinc-500">
-    Sorteio determinístico de 16 itens a partir de um pool de <span id="poolSizeFooter" class="text-zinc-400 font-medium">28</span> opções. Progresso salvo automaticamente no navegador.
+    Sorteio determinístico de 16 itens a partir de um pool de <span id="poolSizeFooter" class="text-zinc-400 font-medium">29</span> opções. Progresso salvo automaticamente no navegador.
   </footer>
 
   <!-- Modal: Confirmação para Limpar Marcações -->
@@ -253,7 +253,7 @@
       <div class="p-5 flex flex-col gap-3 flex-1 overflow-y-auto">
         <div class="flex items-center justify-between text-xs">
           <span class="text-zinc-400">Lista atual do pool</span>
-          <span id="editItemCount" class="font-medium text-tga-gold tabular-nums">28 itens</span>
+          <span id="editItemCount" class="font-medium text-tga-gold tabular-nums">29 itens</span>
         </div>
         <textarea
           id="editItemsTextarea"
@@ -269,7 +269,7 @@
 
       <div class="px-5 py-4 border-t border-tga-border flex flex-wrap items-center justify-between gap-2">
         <button id="btnResetDefaultItems" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-transparent hover:border-tga-border transition-colors cursor-pointer">
-          Restaurar padrão (28)
+          Restaurar padrão (29)
         </button>
         <div class="flex items-center gap-2">
           <button id="btnCancelEdit" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-white transition-colors cursor-pointer">
@@ -295,9 +295,9 @@
       'use strict';
 
       // =========================================================================
-      // 1. CONSTANTES E POOL PADRÃO (28 ITENS)
+      // 1. CONSTANTES E POOL PADRÃO (29 ITENS)
       // =========================================================================
-      const STORAGE_KEY = 'capivarinhas_bingus_4x4_v2';
+      const STORAGE_KEY = 'capivarinhas_bingus_4x4_v3';
       const GRID_SIZE = 4;
       const TOTAL_CELLS = GRID_SIZE * GRID_SIZE; // 16 casas
 
@@ -329,7 +329,8 @@
         'Remake Dark Souls 3',
         'Jogo novo da Telltale',
         'Injustice novo',
-        'Jogo de Terror no espaço'
+        'Jogo de Terror no espaço',
+        'Spore 2'
       ];
 
       // 10 combinações vencedoras da grade 4x4 (4 linhas, 4 colunas, 2 diagonais)
