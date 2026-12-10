@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script>
@@ -121,6 +122,7 @@
             autocomplete="off"
             class="h-10 flex-1 min-w-[220px] max-w-[340px] bg-tga-bg border border-tga-border rounded-lg px-3.5 text-sm text-tga-text placeholder-zinc-500 focus:outline-none focus:border-tga-gold focus:ring-1 focus:ring-tga-gold/40 transition-colors"
           />
+          <span class="text-xs text-zinc-500 hidden sm:inline">Cartela única gerada pelo nome</span>
         </div>
 
         <!-- Contadores de Progresso -->
@@ -144,13 +146,7 @@
           title="Sortear novos 16 itens do pool para sua cartela"
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 3 21 3 21 8"></polyline>
-            <line x1="4" y1="20" x2="21" y2="3"></line>
-            <polyline points="21 16 21 21 16 21"></polyline>
-            <line x1="15" y1="15" x2="21" y2="21"></line>
-            <line x1="4" y1="4" x2="9" y2="9"></line>
-          </svg>
+          <i class="fa-solid fa-shuffle text-[11px]"></i>
           Embaralhar
         </button>
 
@@ -160,11 +156,7 @@
           title="Desmarcar todas as casas da cartela atual"
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 6h18"></path>
-            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
-            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
-          </svg>
+          <i class="fa-regular fa-trash-can text-[11px]"></i>
           Limpar
         </button>
 
@@ -174,10 +166,7 @@
           title="Editar a lista completa de itens do pool"
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-          </svg>
+          <i class="fa-regular fa-pen-to-square text-[11px]"></i>
           Editar itens
         </button>
 
@@ -187,10 +176,7 @@
           title="Copiar link desta cartela"
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-tga-gold hover:border-tga-gold/50 transition-colors cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-          </svg>
+          <i class="fa-solid fa-link text-[11px]"></i>
           Copiar link
         </button>
 
@@ -200,10 +186,7 @@
           title="Copiar resumo em texto para Discord ou WhatsApp"
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-tga-gold hover:border-tga-gold/50 transition-colors cursor-pointer"
         >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
+          <i class="fa-regular fa-copy text-[11px]"></i>
           Resumo
         </button>
 
@@ -213,12 +196,7 @@
           title="Baixar cartela atual em PDF (A4)"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-tga-gold text-tga-bg hover:bg-tga-goldLight transition-colors cursor-pointer sm:ml-auto"
         >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="12" y1="18" x2="12" y2="12"></line>
-            <polyline points="9 15 12 18 15 15"></polyline>
-          </svg>
+          <i class="fa-regular fa-file-pdf text-xs"></i>
           Exportar PDF
         </button>
       </div>
@@ -235,7 +213,7 @@
 
   <!-- Rodapé Discreto -->
   <footer class="w-full max-w-4xl mx-auto px-4 py-5 text-center text-xs text-zinc-500">
-    Sorteio determinístico de 16 itens a partir de um pool de <span id="poolSizeFooter" class="text-zinc-400 font-medium">23</span> opções. Progresso salvo automaticamente no navegador.
+    Sorteio determinístico de 16 itens a partir de um pool de <span id="poolSizeFooter" class="text-zinc-400 font-medium">28</span> opções. Progresso salvo automaticamente no navegador.
   </footer>
 
   <!-- Modal: Confirmação para Limpar Marcações -->
@@ -275,7 +253,7 @@
       <div class="p-5 flex flex-col gap-3 flex-1 overflow-y-auto">
         <div class="flex items-center justify-between text-xs">
           <span class="text-zinc-400">Lista atual do pool</span>
-          <span id="editItemCount" class="font-medium text-tga-gold tabular-nums">23 itens</span>
+          <span id="editItemCount" class="font-medium text-tga-gold tabular-nums">28 itens</span>
         </div>
         <textarea
           id="editItemsTextarea"
@@ -291,7 +269,7 @@
 
       <div class="px-5 py-4 border-t border-tga-border flex flex-wrap items-center justify-between gap-2">
         <button id="btnResetDefaultItems" type="button" class="px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-transparent hover:border-tga-border transition-colors cursor-pointer">
-          Restaurar padrão (23)
+          Restaurar padrão (28)
         </button>
         <div class="flex items-center gap-2">
           <button id="btnCancelEdit" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-tga-bg border border-tga-border text-zinc-300 hover:text-white transition-colors cursor-pointer">
@@ -306,7 +284,7 @@
   </div>
 
   <!-- Notificação Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
     <div id="toastText" class="bg-tga-surface border border-tga-gold/60 text-tga-text text-xs font-medium px-4 py-2.5 rounded-lg shadow-xl">
       Ação concluída
     </div>
@@ -317,16 +295,16 @@
       'use strict';
 
       // =========================================================================
-      // 1. CONSTANTES E POOL PADRÃO (23 ITENS)
+      // 1. CONSTANTES E POOL PADRÃO (28 ITENS)
       // =========================================================================
-      const STORAGE_KEY = 'capivarinhas_bingus_4x4_v1';
+      const STORAGE_KEY = 'capivarinhas_bingus_4x4_v2';
       const GRID_SIZE = 4;
       const TOTAL_CELLS = GRID_SIZE * GRID_SIZE; // 16 casas
 
       const DEFAULT_ITEMS = [
         'Bloodborne 2',
         'Novo Jogo Fromsoftware',
-        'Trailer de Gameplay Divinity 4',
+        'Trailer de Gameplay Divinity 3',
         'Trailer de Gameplay The Witcher 4',
         'Trailer de Gameplay Persona 6',
         'Teaser Jogo Onde você é um Rato',
@@ -346,22 +324,24 @@
         'Half-Life 3',
         'Spyro novo',
         'Remake de franquia antiga',
-        'Gta 6 ganhando tudo'
+        'Gta 6 ganhando tudo',
+        'Ritual de Sangue',
+        'Remake Dark Souls 3',
+        'Jogo novo da Telltale',
+        'Injustice novo',
+        'Jogo de Terror no espaço'
       ];
 
-      // 10 linhas vencedoras possíveis em um tabuleiro 4x4 (4 linhas, 4 colunas, 2 diagonais)
+      // 10 combinações vencedoras da grade 4x4 (4 linhas, 4 colunas, 2 diagonais)
       const WINNING_LINES = [
-        // Horizontais
         [0, 1, 2, 3],
         [4, 5, 6, 7],
         [8, 9, 10, 11],
         [12, 13, 14, 15],
-        // Verticais
         [0, 4, 8, 12],
         [1, 5, 9, 13],
         [2, 6, 10, 14],
         [3, 7, 11, 15],
-        // Diagonais
         [0, 5, 10, 15],
         [3, 6, 9, 12]
       ];
@@ -370,50 +350,48 @@
       // 2. ESTADO DA APLICAÇÃO
       // =========================================================================
       let state = {
-        playerName: 'Jogador 1',
+        playerName: '',
+        seed: 0,
         items: [...DEFAULT_ITEMS],
-        // Mapeia playerKey -> seed atual (number)
-        seeds: {},
-        // Mapeia `${playerKey}::${seed}` -> array de posições marcadas (0..15)
-        marksByBoard: {}
+        markedByBoard: {} // { "nome::seed": [false, ...] }
       };
 
-      // Array com os 16 textos sorteados para a cartela atual
-      let currentBoard = [];
+      let currentBoardItems = [];
       let toastTimer = null;
 
       // =========================================================================
-      // 3. ELEMENTOS DO DOM
+      // 3. REFERÊNCIAS DO DOM
       // =========================================================================
-      const dom = {
-        grid: document.getElementById('bingoGrid'),
+      const el = {
         playerNameInput: document.getElementById('playerNameInput'),
         markedCount: document.getElementById('markedCount'),
         bingoCount: document.getElementById('bingoCount'),
         bingoBadge: document.getElementById('bingoBadge'),
+        bingoGrid: document.getElementById('bingoGrid'),
         poolSizeFooter: document.getElementById('poolSizeFooter'),
         printPlayerLabel: document.getElementById('printPlayerLabel'),
         printStatsLabel: document.getElementById('printStatsLabel'),
+
         btnShuffle: document.getElementById('btnShuffle'),
         btnClear: document.getElementById('btnClear'),
         btnEdit: document.getElementById('btnEdit'),
         btnCopyLink: document.getElementById('btnCopyLink'),
         btnCopySummary: document.getElementById('btnCopySummary'),
         btnExportPDF: document.getElementById('btnExportPDF'),
-        // Modal Limpar
+
         clearModal: document.getElementById('clearModal'),
         btnCancelClear: document.getElementById('btnCancelClear'),
         btnConfirmClear: document.getElementById('btnConfirmClear'),
-        // Modal Editar
+
         editModal: document.getElementById('editModal'),
-        editItemsTextarea: document.getElementById('editItemsTextarea'),
-        editItemCount: document.getElementById('editItemCount'),
-        editErrorMsg: document.getElementById('editErrorMsg'),
         btnCloseEdit: document.getElementById('btnCloseEdit'),
         btnCancelEdit: document.getElementById('btnCancelEdit'),
         btnSaveEdit: document.getElementById('btnSaveEdit'),
         btnResetDefaultItems: document.getElementById('btnResetDefaultItems'),
-        // Toast
+        editItemsTextarea: document.getElementById('editItemsTextarea'),
+        editItemCount: document.getElementById('editItemCount'),
+        editErrorMsg: document.getElementById('editErrorMsg'),
+
         toast: document.getElementById('toast'),
         toastText: document.getElementById('toastText')
       };
@@ -443,50 +421,44 @@
         };
       }
 
-      function deterministicShuffle(array, seedString) {
-        const seedFn = xmur3(seedString);
-        const rand = mulberry32(seedFn());
-        const result = [...array];
-        for (let i = result.length - 1; i > 0; i--) {
-          const j = Math.floor(rand() * (i + 1));
-          [result[i], result[j]] = [result[j], result[i]];
-        }
-        return result;
-      }
-
-      // =========================================================================
-      // 5. PERSISTÊNCIA E GERENCIAMENTO DE JOGADOR / SEED
-      // =========================================================================
-      function getPlayerKey(name) {
-        const cleaned = (name || '').trim().toLowerCase();
-        return cleaned || 'padrao';
-      }
-
-      function getCurrentSeed() {
-        const key = getPlayerKey(state.playerName);
-        if (typeof state.seeds[key] !== 'number' || isNaN(state.seeds[key])) {
-          state.seeds[key] = 0;
-        }
-        return state.seeds[key];
-      }
-
       function getBoardKey() {
-        return `${getPlayerKey(state.playerName)}::${getCurrentSeed()}`;
+        const normalized = (state.playerName || '').trim().toLowerCase() || 'padrao';
+        return `${normalized}::${state.seed}`;
+      }
+
+      function getBoardItems() {
+        const seedFn = xmur3(`capivarinhas_bingus::${getBoardKey()}`);
+        const rand = mulberry32(seedFn());
+        const pool = [...state.items];
+
+        // Embaralhamento Fisher-Yates determinístico
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+
+        return pool.slice(0, TOTAL_CELLS);
       }
 
       function getCurrentMarks() {
-        const bKey = getBoardKey();
-        if (!Array.isArray(state.marksByBoard[bKey])) {
-          state.marksByBoard[bKey] = [];
+        const key = getBoardKey();
+        const existing = state.markedByBoard[key];
+        if (Array.isArray(existing) && existing.length === TOTAL_CELLS) {
+          return existing;
         }
-        return state.marksByBoard[bKey];
+        const fresh = new Array(TOTAL_CELLS).fill(false);
+        state.markedByBoard[key] = fresh;
+        return fresh;
       }
 
+      // =========================================================================
+      // 5. PERSISTÊNCIA (localStorage + URL Params)
+      // =========================================================================
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (err) {
-          console.error('Erro ao salvar no localStorage:', err);
+          console.error('Erro ao salvar estado no localStorage:', err);
         }
       }
 
@@ -499,549 +471,526 @@
               if (typeof parsed.playerName === 'string') {
                 state.playerName = parsed.playerName;
               }
+              if (typeof parsed.seed === 'number' && Number.isFinite(parsed.seed)) {
+                state.seed = parsed.seed;
+              }
               if (Array.isArray(parsed.items) && parsed.items.length >= TOTAL_CELLS) {
-                const validItems = parsed.items
-                  .map((s) => (typeof s === 'string' ? s.trim() : ''))
-                  .filter(Boolean);
-                if (validItems.length >= TOTAL_CELLS) {
-                  state.items = validItems;
-                }
+                state.items = parsed.items;
               }
-              if (parsed.seeds && typeof parsed.seeds === 'object') {
-                state.seeds = parsed.seeds;
-              }
-              if (parsed.marksByBoard && typeof parsed.marksByBoard === 'object') {
-                state.marksByBoard = parsed.marksByBoard;
+              if (parsed.markedByBoard && typeof parsed.markedByBoard === 'object') {
+                state.markedByBoard = parsed.markedByBoard;
               }
             }
           }
         } catch (err) {
-          console.error('Erro ao carregar do localStorage:', err);
+          console.error('Erro ao carregar estado do localStorage:', err);
         }
 
-        // Leitura automática de ?player=Nome&seed=0 na URL
+        // Parâmetros da URL sobrescrevem jogador e seed quando presentes
         try {
           const params = new URLSearchParams(window.location.search);
           const urlPlayer = params.get('player');
           const urlSeed = params.get('seed');
 
-          if (urlPlayer && urlPlayer.trim()) {
-            state.playerName = urlPlayer.trim().slice(0, 32);
+          if (urlPlayer !== null) {
+            state.playerName = urlPlayer.slice(0, 32);
           }
-
-          if (urlSeed !== null && !isNaN(parseInt(urlSeed, 10))) {
-            const key = getPlayerKey(state.playerName);
-            state.seeds[key] = Math.max(0, parseInt(urlSeed, 10));
-          }
-
-          if (urlPlayer || urlSeed !== null) {
-            saveState();
+          if (urlSeed !== null && !Number.isNaN(Number(urlSeed))) {
+            state.seed = Math.max(0, Math.floor(Number(urlSeed)));
           }
         } catch (err) {
-          // Ignora caso o ambiente restrinja leitura da URL
+          console.error('Erro ao ler parâmetros da URL:', err);
         }
       }
 
       // =========================================================================
-      // 6. LÓGICA DO TABULEIRO 4x4 E DETECÇÃO DE BINGO
+      // 6. CÁLCULO DE BINGOS E RENDERIZAÇÃO
       // =========================================================================
-      function buildBoard() {
-        const key = getPlayerKey(state.playerName);
-        const seed = getCurrentSeed();
-        const seedString = `capivarinhas-bingus-4x4::${key}::seed-${seed}`;
-
-        const shuffledPool = deterministicShuffle(state.items, seedString);
-        currentBoard = shuffledPool.slice(0, TOTAL_CELLS);
-      }
-
-      function isPositionMarked(pos) {
-        return getCurrentMarks().includes(pos);
-      }
-
-      function calculateBingos() {
-        const completedLines = [];
-        const winningPositions = new Set();
+      function evaluateBoard(marks) {
+        const winningCellIndices = new Set();
+        let bingoCount = 0;
 
         for (const line of WINNING_LINES) {
-          if (line.every((pos) => isPositionMarked(pos))) {
-            completedLines.push(line);
-            line.forEach((pos) => winningPositions.add(pos));
+          if (line.every((idx) => Boolean(marks[idx]))) {
+            bingoCount++;
+            line.forEach((idx) => winningCellIndices.add(idx));
           }
         }
 
-        return {
-          count: completedLines.length,
-          winningPositions
-        };
+        const markedCount = marks.filter(Boolean).length;
+        return { markedCount, bingoCount, winningCellIndices };
       }
 
-      // =========================================================================
-      // 7. RENDERIZAÇÃO DA INTERFACE
-      // =========================================================================
       function renderBoard() {
-        buildBoard();
-        const { count: bingoCount, winningPositions } = calculateBingos();
+        currentBoardItems = getBoardItems();
         const marks = getCurrentMarks();
-        const markedTotal = marks.length;
+        const { markedCount, bingoCount, winningCellIndices } = evaluateBoard(marks);
 
-        dom.grid.innerHTML = '';
+        // Atualiza contadores e rodapé
+        el.markedCount.textContent = `${markedCount} / ${TOTAL_CELLS}`;
+        el.bingoCount.textContent = String(bingoCount);
+        el.poolSizeFooter.textContent = String(state.items.length);
 
-        currentBoard.forEach((label, pos) => {
-          const marked = marks.includes(pos);
-          const isBingoCell = winningPositions.has(pos);
+        if (bingoCount > 0) {
+          el.bingoBadge.classList.add('border-tga-gold', 'bg-tga-goldDim');
+          el.bingoBadge.classList.remove('border-tga-border', 'bg-tga-bg');
+        } else {
+          el.bingoBadge.classList.remove('border-tga-gold', 'bg-tga-goldDim');
+          el.bingoBadge.classList.add('border-tga-border', 'bg-tga-bg');
+        }
+
+        // Atualiza metadados de impressão nativa
+        const displayName = state.playerName.trim() || 'Anônimo';
+        el.printPlayerLabel.textContent = `Jogador: ${displayName}`;
+        el.printStatsLabel.textContent = `Marcados: ${markedCount}/${TOTAL_CELLS} • Bingos: ${bingoCount}`;
+
+        // Renderiza as 16 células
+        el.bingoGrid.innerHTML = '';
+
+        currentBoardItems.forEach((itemText, idx) => {
+          const isMarked = Boolean(marks[idx]);
+          const isBingoCell = winningCellIndices.has(idx);
 
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.dataset.pos = String(pos);
-          btn.setAttribute('aria-pressed', String(marked));
+          btn.setAttribute('aria-pressed', String(isMarked));
+          btn.dataset.index = String(idx);
 
-          const classes = [
+          const baseClasses = [
             'relative',
             'group',
+            'aspect-square',
+            'w-full',
+            'rounded-xl',
+            'border',
+            'p-2',
+            'sm:p-3.5',
             'flex',
             'flex-col',
             'items-center',
             'justify-center',
             'text-center',
-            'rounded-xl',
-            'p-2',
-            'sm:p-3.5',
-            'min-h-[86px]',
-            'sm:min-h-[124px]',
-            'md:aspect-square',
-            'border',
             'transition-all',
-            'duration-200',
+            'duration-150',
             'select-none',
             'cursor-pointer',
-            'active:scale-[0.98]',
             'focus:outline-none',
-            'focus:ring-1',
-            'focus:ring-tga-gold'
+            'focus:ring-2',
+            'focus:ring-tga-gold/50'
           ];
 
           if (isBingoCell) {
-            classes.push(
+            baseClasses.push(
               'bg-tga-goldBingo',
               'border-tga-gold',
               'text-white',
-              'shadow-[0_0_18px_rgba(212,175,55,0.24)]'
+              'shadow-[0_0_18px_rgba(212,175,55,0.22)]'
             );
-          } else if (marked) {
-            classes.push(
+          } else if (isMarked) {
+            baseClasses.push(
               'bg-tga-goldDim',
               'border-tga-gold/80',
-              'text-tga-text'
+              'text-tga-goldLight'
             );
           } else {
-            classes.push(
+            baseClasses.push(
               'bg-tga-card',
               'border-tga-border',
-              'text-zinc-300',
+              'text-zinc-200',
               'hover:bg-tga-cardHover',
-              'hover:border-zinc-500',
-              'hover:text-white'
+              'hover:border-zinc-500'
             );
           }
 
-          btn.className = classes.join(' ');
+          btn.className = baseClasses.join(' ');
 
-          // Indicador discreto de check no canto superior direito quando marcado
-          if (marked) {
-            const checkWrap = document.createElement('span');
-            checkWrap.className = 'absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 text-tga-gold';
-            checkWrap.setAttribute('aria-hidden', 'true');
-            checkWrap.innerHTML = `
-              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            `;
-            btn.appendChild(checkWrap);
+          // Indicador discreto de marcado no canto superior direito
+          if (isMarked) {
+            const check = document.createElement('span');
+            check.className = 'absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 text-[10px] sm:text-xs text-tga-gold';
+            check.innerHTML = '<i class="fa-solid fa-check"></i>';
+            btn.appendChild(check);
           }
 
-          const textSpan = document.createElement('span');
-          textSpan.className =
-            'text-[11px] sm:text-xs md:text-sm font-medium leading-snug break-words w-full';
-          textSpan.textContent = label;
-          btn.appendChild(textSpan);
+          const span = document.createElement('span');
+          span.className =
+            'text-[11px] sm:text-sm md:text-[15px] leading-snug font-medium break-words line-clamp-4 ' +
+            (isBingoCell ? 'font-semibold' : '');
+          span.textContent = itemText;
+          btn.appendChild(span);
 
-          btn.addEventListener('click', () => toggleCell(pos));
-          dom.grid.appendChild(btn);
+          btn.addEventListener('click', () => toggleCell(idx));
+          el.bingoGrid.appendChild(btn);
         });
-
-        // Atualiza contadores e metadados
-        dom.markedCount.textContent = `${markedTotal} / ${TOTAL_CELLS}`;
-        dom.bingoCount.textContent = String(bingoCount);
-        dom.poolSizeFooter.textContent = String(state.items.length);
-
-        const displayName = (state.playerName || 'Jogador 1').trim();
-        dom.printPlayerLabel.textContent = `Jogador: ${displayName}`;
-        dom.printStatsLabel.textContent = `Marcados: ${markedTotal}/${TOTAL_CELLS} | Bingos: ${bingoCount}`;
-
-        if (bingoCount > 0) {
-          dom.bingoBadge.classList.remove('border-tga-border', 'bg-tga-bg');
-          dom.bingoBadge.classList.add('border-tga-gold/75', 'bg-tga-goldDim');
-        } else {
-          dom.bingoBadge.classList.add('border-tga-border', 'bg-tga-bg');
-          dom.bingoBadge.classList.remove('border-tga-gold/75', 'bg-tga-goldDim');
-        }
       }
 
-      // =========================================================================
-      // 8. AÇÕES DO USUÁRIO
-      // =========================================================================
-      function toggleCell(pos) {
+      function toggleCell(index) {
         const marks = getCurrentMarks();
-        const idx = marks.indexOf(pos);
-        if (idx === -1) {
-          marks.push(pos);
-        } else {
-          marks.splice(idx, 1);
+        const prevBingos = evaluateBoard(marks).bingoCount;
+
+        marks[index] = !marks[index];
+        saveState();
+        renderBoard();
+
+        const newBingos = evaluateBoard(marks).bingoCount;
+        if (newBingos > prevBingos) {
+          showToast(newBingos === 1 ? 'BINGO! Linha completa!' : `BINGO x${newBingos}!`);
         }
-        saveState();
-        renderBoard();
       }
 
-      function handleShuffle() {
-        const key = getPlayerKey(state.playerName);
-        const nextSeed = getCurrentSeed() + 1;
-        state.seeds[key] = nextSeed;
-        // Limpa marcações para a nova cartela sorteada
-        state.marksByBoard[`${key}::${nextSeed}`] = [];
-        saveState();
-        renderBoard();
-        showToast('Nova cartela 4x4 sorteada');
-      }
+      // =========================================================================
+      // 7. NOTIFICAÇÃO TOAST E CLIPBOARD
+      // =========================================================================
+      function showToast(message) {
+        el.toastText.textContent = message;
+        el.toast.classList.remove('opacity-0');
+        el.toast.classList.add('opacity-100');
 
-      function handleConfirmClear() {
-        state.marksByBoard[getBoardKey()] = [];
-        saveState();
-        closeClearModal();
-        renderBoard();
-        showToast('Marcações limpas');
-      }
-
-      function copyTextFallback(text) {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.top = '-9999px';
-        textarea.style.left = '-9999px';
-        document.body.appendChild(textarea);
-        textarea.select();
-        let ok = false;
-        try {
-          ok = document.execCommand('copy');
-        } catch (err) {
-          ok = false;
+        if (toastTimer) {
+          clearTimeout(toastTimer);
         }
-        document.body.removeChild(textarea);
-        return ok;
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('opacity-100');
+          el.toast.classList.add('opacity-0');
+        }, 2600);
       }
 
-      function handleCopyLink() {
-        const name = (state.playerName || 'Jogador 1').trim();
-        const seed = getCurrentSeed();
-        let shareUrl = '';
-
+      function copyToClipboard(text, successMsg) {
         try {
-          const url = new URL(window.location.href);
-          url.searchParams.set('player', name);
-          if (seed !== 0) {
-            url.searchParams.set('seed', String(seed));
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(textarea);
+
+          if (copied) {
+            showToast(successMsg);
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => showToast(successMsg),
+              () => showToast('Não foi possível copiar automaticamente.')
+            );
           } else {
-            url.searchParams.delete('seed');
+            showToast('Não foi possível copiar automaticamente.');
           }
-          shareUrl = url.toString();
         } catch (err) {
-          shareUrl = `?player=${encodeURIComponent(name)}${seed !== 0 ? `&seed=${seed}` : ''}`;
-        }
-
-        if (copyTextFallback(shareUrl)) {
-          showToast(`Link de "${name}" copiado`);
-        } else {
-          showToast('Não foi possível copiar o link');
+          console.error('Erro ao copiar texto:', err);
+          showToast('Erro ao copiar para a área de transferência.');
         }
       }
 
-      function handleCopySummary() {
-        const name = (state.playerName || 'Jogador 1').trim();
-        const { count: bingoCount } = calculateBingos();
-        const marks = getCurrentMarks();
-
-        let gridText = '';
-        for (let r = 0; r < GRID_SIZE; r++) {
-          let row = '';
-          for (let c = 0; c < GRID_SIZE; c++) {
-            const pos = r * GRID_SIZE + c;
-            row += marks.includes(pos) ? '■ ' : '□ ';
-          }
-          gridText += row.trim() + '\n';
-        }
-
-        const summary = [
-          'CAPIVARINHAS BINGUS — The Game Awards (4x4)',
-          `Jogador: ${name}`,
-          `Marcados: ${marks.length}/${TOTAL_CELLS} | Bingos: ${bingoCount}`,
-          '',
-          gridText.trim()
-        ].join('\n');
-
-        if (copyTextFallback(summary)) {
-          showToast('Resumo copiado para a área de transferência');
-        } else {
-          showToast('Não foi possível copiar o resumo');
-        }
+      // =========================================================================
+      // 8. EXPORTAÇÃO EM PDF (jsPDF + FALLBACK IMPRESSÃO)
+      // =========================================================================
+      function sanitizeFilename(name) {
+        return (name || 'cartela')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'cartela';
       }
 
-      function handleExportPDF() {
-        // Fallback automático para impressão nativa se o jsPDF não estiver carregado
-        if (!window.jspdf || !window.jspdf.jsPDF) {
-          showToast('Abrindo janela de impressão...');
-          window.print();
-          return;
-        }
-
+      function exportToPDF() {
         try {
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            showToast('Abrindo visualização de impressão...');
+            window.print();
+            return;
+          }
+
           const { jsPDF } = window.jspdf;
-          const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+          const doc = new jsPDF({
+            orientation: 'portrait',
+            unit: 'mm',
+            format: 'a4'
+          });
 
-          const pageWidth = doc.internal.pageSize.getWidth();   // 210mm
-          const pageHeight = doc.internal.pageSize.getHeight(); // 297mm
-          const margin = 16;
-          const name = (state.playerName || 'Jogador 1').trim();
+          const pageW = doc.internal.pageSize.getWidth(); // 210mm
+          const pageH = doc.internal.pageSize.getHeight(); // 297mm
           const marks = getCurrentMarks();
-          const { count: bingoCount, winningPositions } = calculateBingos();
+          const { markedCount, bingoCount, winningCellIndices } = evaluateBoard(marks);
+          const playerName = state.playerName.trim() || 'Anônimo';
 
-          // Fundo escuro elegante em toda a página A4
+          // Fundo escuro da página A4
           doc.setFillColor(11, 12, 16);
-          doc.rect(0, 0, pageWidth, pageHeight, 'F');
+          doc.rect(0, 0, pageW, pageH, 'F');
 
-          // Faixa superior do cabeçalho
-          doc.setFillColor(17, 19, 24);
-          doc.rect(0, 0, pageWidth, 44, 'F');
-
-          doc.setDrawColor(212, 175, 55);
-          doc.setLineWidth(0.7);
-          doc.line(0, 44, pageWidth, 44);
-
-          // Subtítulo e Título
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(9);
+          // Cabeçalho
           doc.setTextColor(212, 175, 55);
-          doc.text('THE GAME AWARDS  •  BINGO 4x4', pageWidth / 2, 14, { align: 'center' });
-
-          doc.setFontSize(22);
-          doc.setTextColor(241, 243, 245);
-          doc.text('CAPIVARINHAS BINGUS', pageWidth / 2, 24, { align: 'center' });
-
-          // Metadados do jogador e placar
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(10.5);
-          doc.setTextColor(195, 200, 210);
-          doc.text(`Jogador: ${name}`, margin, 36);
-
           doc.setFont('helvetica', 'bold');
-          doc.setTextColor(230, 200, 110);
-          doc.text(
-            `Marcados: ${marks.length}/${TOTAL_CELLS}   |   Bingos: ${bingoCount}`,
-            pageWidth - margin,
-            36,
-            { align: 'right' }
-          );
+          doc.setFontSize(10);
+          doc.text('THE GAME AWARDS  •  BINGO 4x4', pageW / 2, 20, { align: 'center' });
 
-          // Grade 4x4 centralizada
-          const gridWidth = pageWidth - margin * 2; // 178mm
-          const gap = 3.5;
-          const cellSize = (gridWidth - gap * (GRID_SIZE - 1)) / GRID_SIZE;
-          const startY = 58;
+          doc.setTextColor(241, 243, 245);
+          doc.setFontSize(22);
+          doc.text('CAPIVARINHAS BINGUS', pageW / 2, 30, { align: 'center' });
 
-          currentBoard.forEach((label, pos) => {
-            const row = Math.floor(pos / GRID_SIZE);
-            const col = pos % GRID_SIZE;
-            const x = margin + col * (cellSize + gap);
+          // Linha divisória dourada
+          doc.setDrawColor(212, 175, 55);
+          doc.setLineWidth(0.5);
+          doc.line(20, 36, pageW - 20, 36);
+
+          // Metadados do jogador
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          doc.setTextColor(180, 185, 196);
+          doc.text(`Jogador: ${playerName}`, 20, 44);
+          doc.text(`Marcados: ${markedCount}/${TOTAL_CELLS}   |   Bingos: ${bingoCount}`, pageW - 20, 44, { align: 'right' });
+
+          // Dimensões da grade 4x4 centralizada
+          const marginX = 20;
+          const gap = 4;
+          const gridWidth = pageW - marginX * 2; // 170mm
+          const cellSize = (gridWidth - gap * (GRID_SIZE - 1)) / GRID_SIZE; // 39.5mm
+          const startY = 54;
+
+          currentBoardItems.forEach((itemText, idx) => {
+            const row = Math.floor(idx / GRID_SIZE);
+            const col = idx % GRID_SIZE;
+            const x = marginX + col * (cellSize + gap);
             const y = startY + row * (cellSize + gap);
 
-            const marked = marks.includes(pos);
-            const isBingoCell = winningPositions.has(pos);
+            const isMarked = Boolean(marks[idx]);
+            const isBingo = winningCellIndices.has(idx);
 
-            if (isBingoCell) {
-              doc.setFillColor(64, 52, 22);
+            // Cor de fundo e borda da célula
+            if (isBingo) {
+              doc.setFillColor(64, 53, 22);
               doc.setDrawColor(212, 175, 55);
-              doc.setLineWidth(0.95);
-            } else if (marked) {
-              doc.setFillColor(38, 34, 23);
-              doc.setDrawColor(190, 154, 42);
-              doc.setLineWidth(0.65);
+              doc.setLineWidth(0.8);
+            } else if (isMarked) {
+              doc.setFillColor(38, 34, 21);
+              doc.setDrawColor(190, 155, 48);
+              doc.setLineWidth(0.6);
             } else {
               doc.setFillColor(22, 25, 34);
               doc.setDrawColor(46, 51, 66);
               doc.setLineWidth(0.4);
             }
 
-            doc.roundedRect(x, y, cellSize, cellSize, 2.8, 2.8, 'FD');
+            doc.roundedRect(x, y, cellSize, cellSize, 3, 3, 'FD');
 
-            // Indicador de marcado no canto superior direito
-            if (marked) {
-              doc.setFont('helvetica', 'bold');
-              doc.setFontSize(8);
+            // Marca de check no canto se estiver marcado
+            if (isMarked) {
               doc.setTextColor(212, 175, 55);
-              doc.text(isBingoCell ? '[BINGO]' : '[X]', x + cellSize - 3, y + 6, { align: 'right' });
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(9);
+              doc.text('[X]', x + cellSize - 3.5, y + 6.5, { align: 'right' });
             }
 
-            // Texto da célula com quebra de linha automática e centralização vertical
-            doc.setFont('helvetica', marked ? 'bold' : 'normal');
-            doc.setFontSize(10);
-            doc.setTextColor(marked ? 255 : 228, marked ? 255 : 231, marked ? 255 : 236);
+            // Texto centralizado com quebra de linha automática
+            doc.setFont('helvetica', isMarked ? 'bold' : 'normal');
+            doc.setFontSize(9.5);
+            if (isBingo) {
+              doc.setTextColor(255, 255, 255);
+            } else if (isMarked) {
+              doc.setTextColor(230, 200, 110);
+            } else {
+              doc.setTextColor(228, 232, 238);
+            }
 
-            const lines = doc.splitTextToSize(label, cellSize - 7);
-            const lineHeight = 4.6;
-            const textBlockHeight = lines.length * lineHeight;
-            const textStartY = y + (cellSize - textBlockHeight) / 2 + 3.4;
+            const maxTextWidth = cellSize - 6;
+            const lines = doc.splitTextToSize(itemText, maxTextWidth);
+            const lineHeight = 4.4;
+            const totalTextHeight = lines.length * lineHeight;
+            const textStartY = y + (cellSize - totalTextHeight) / 2 + 3.2;
 
             doc.text(lines, x + cellSize / 2, textStartY, { align: 'center' });
           });
 
           // Rodapé do PDF
-          const footerY = startY + gridWidth + 18;
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(8.5);
-          doc.setTextColor(120, 126, 142);
+          doc.setTextColor(120, 126, 140);
           doc.text(
-            'Capivarinhas Bingus — The Game Awards • Cartela 4x4',
-            pageWidth / 2,
-            footerY,
+            `Capivarinhas Bingus • Seed #${state.seed} • Pool de ${state.items.length} itens`,
+            pageW / 2,
+            pageH - 16,
             { align: 'center' }
           );
 
-          const safeName =
-            name
-              .normalize('NFD')
-              .replace(/[\u0300-\u036f]/g, '')
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, '-')
-              .replace(/^-+|-+$/g, '') || 'jogador';
-
-          const filename = `capivarinhas-bingus-${safeName}.pdf`;
-          doc.save(filename);
-          showToast(`PDF "${filename}" exportado`);
+          const fileSlug = sanitizeFilename(state.playerName.trim());
+          doc.save(`capivarinhas-bingus-${fileSlug}.pdf`);
+          showToast('PDF baixado com sucesso!');
         } catch (err) {
-          console.error('Erro ao gerar PDF:', err);
-          showToast('Erro ao gerar PDF — abrindo impressão...');
+          console.error('Erro ao gerar PDF com jsPDF:', err);
+          showToast('Usando impressão nativa como alternativa...');
           window.print();
         }
       }
 
       // =========================================================================
-      // 9. MODAIS E TOAST
+      // 9. MODAIS (LIMPAR E EDITAR ITENS)
       // =========================================================================
       function openClearModal() {
-        dom.clearModal.classList.remove('hidden');
-        dom.clearModal.classList.add('flex');
+        el.clearModal.classList.remove('hidden');
+        el.clearModal.classList.add('flex');
       }
 
       function closeClearModal() {
-        dom.clearModal.classList.add('hidden');
-        dom.clearModal.classList.remove('flex');
+        el.clearModal.classList.add('hidden');
+        el.clearModal.classList.remove('flex');
       }
 
-      function parseTextareaItems(text) {
-        return text
+      function parseTextareaItems() {
+        return el.editItemsTextarea.value
           .split('\n')
           .map((line) => line.trim())
-          .filter(Boolean);
+          .filter((line) => line.length > 0);
       }
 
-      function updateEditCount() {
-        const items = parseTextareaItems(dom.editItemsTextarea.value);
-        dom.editItemCount.textContent = `${items.length} ${items.length === 1 ? 'item' : 'itens'}`;
-        if (items.length < TOTAL_CELLS) {
-          dom.editItemCount.classList.remove('text-tga-gold');
-          dom.editItemCount.classList.add('text-red-400');
-          dom.editErrorMsg.classList.remove('hidden');
+      function updateEditCounter() {
+        const list = parseTextareaItems();
+        const count = list.length;
+        el.editItemCount.textContent = `${count} ${count === 1 ? 'item' : 'itens'}`;
+
+        if (count < TOTAL_CELLS) {
+          el.editItemCount.classList.remove('text-tga-gold');
+          el.editItemCount.classList.add('text-red-400');
+          el.editErrorMsg.classList.remove('hidden');
+          el.btnSaveEdit.disabled = true;
+          el.btnSaveEdit.classList.add('opacity-50', 'cursor-not-allowed');
         } else {
-          dom.editItemCount.classList.add('text-tga-gold');
-          dom.editItemCount.classList.remove('text-red-400');
-          dom.editErrorMsg.classList.add('hidden');
+          el.editItemCount.classList.add('text-tga-gold');
+          el.editItemCount.classList.remove('text-red-400');
+          el.editErrorMsg.classList.add('hidden');
+          el.btnSaveEdit.disabled = false;
+          el.btnSaveEdit.classList.remove('opacity-50', 'cursor-not-allowed');
         }
       }
 
       function openEditModal() {
-        dom.editItemsTextarea.value = state.items.join('\n');
-        updateEditCount();
-        dom.editModal.classList.remove('hidden');
-        dom.editModal.classList.add('flex');
+        el.editItemsTextarea.value = state.items.join('\n');
+        updateEditCounter();
+        el.editModal.classList.remove('hidden');
+        el.editModal.classList.add('flex');
+        el.editItemsTextarea.focus();
       }
 
       function closeEditModal() {
-        dom.editModal.classList.add('hidden');
-        dom.editModal.classList.remove('flex');
-      }
-
-      function handleSaveEdit() {
-        const parsed = parseTextareaItems(dom.editItemsTextarea.value);
-        if (parsed.length < TOTAL_CELLS) {
-          updateEditCount();
-          return;
-        }
-        state.items = parsed;
-        saveState();
-        renderBoard();
-        closeEditModal();
-        showToast(`Pool atualizado (${parsed.length} itens)`);
-      }
-
-      function handleResetDefaultItems() {
-        dom.editItemsTextarea.value = DEFAULT_ITEMS.join('\n');
-        updateEditCount();
-        showToast('Lista padrão restaurada (clique em Salvar)');
-      }
-
-      function showToast(message) {
-        dom.toastText.textContent = message;
-        dom.toast.classList.remove('opacity-0');
-        dom.toast.classList.add('opacity-100');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          dom.toast.classList.remove('opacity-100');
-          dom.toast.classList.add('opacity-0');
-        }, 2200);
+        el.editModal.classList.add('hidden');
+        el.editModal.classList.remove('flex');
       }
 
       // =========================================================================
       // 10. EVENTOS E INICIALIZAÇÃO
       // =========================================================================
       function bindEvents() {
-        dom.playerNameInput.addEventListener('input', (e) => {
+        // Nome do jogador
+        el.playerNameInput.addEventListener('input', (e) => {
           state.playerName = e.target.value;
           saveState();
           renderBoard();
         });
 
-        dom.btnShuffle.addEventListener('click', handleShuffle);
-        dom.btnClear.addEventListener('click', openClearModal);
-        dom.btnEdit.addEventListener('click', openEditModal);
-        dom.btnCopyLink.addEventListener('click', handleCopyLink);
-        dom.btnCopySummary.addEventListener('click', handleCopySummary);
-        dom.btnExportPDF.addEventListener('click', handleExportPDF);
-
-        // Eventos Modal Limpar
-        dom.btnCancelClear.addEventListener('click', closeClearModal);
-        dom.btnConfirmClear.addEventListener('click', handleConfirmClear);
-        dom.clearModal.addEventListener('click', (e) => {
-          if (e.target === dom.clearModal) closeClearModal();
+        // Embaralhar (incrementa o seed para sortear nova combinação de 16 itens)
+        el.btnShuffle.addEventListener('click', () => {
+          state.seed += 1;
+          saveState();
+          renderBoard();
+          showToast('Cartela embaralhada!');
         });
 
-        // Eventos Modal Editar
-        dom.editItemsTextarea.addEventListener('input', updateEditCount);
-        dom.btnCloseEdit.addEventListener('click', closeEditModal);
-        dom.btnCancelEdit.addEventListener('click', closeEditModal);
-        dom.btnSaveEdit.addEventListener('click', handleSaveEdit);
-        dom.btnResetDefaultItems.addEventListener('click', handleResetDefaultItems);
-        dom.editModal.addEventListener('click', (e) => {
-          if (e.target === dom.editModal) closeEditModal();
+        // Limpar marcações
+        el.btnClear.addEventListener('click', openClearModal);
+        el.btnCancelClear.addEventListener('click', closeClearModal);
+        el.clearModal.addEventListener('click', (e) => {
+          if (e.target === el.clearModal) closeClearModal();
         });
+        el.btnConfirmClear.addEventListener('click', () => {
+          state.markedByBoard[getBoardKey()] = new Array(TOTAL_CELLS).fill(false);
+          saveState();
+          renderBoard();
+          closeClearModal();
+          showToast('Marcações limpas!');
+        });
+
+        // Editar itens
+        el.btnEdit.addEventListener('click', openEditModal);
+        el.btnCloseEdit.addEventListener('click', closeEditModal);
+        el.btnCancelEdit.addEventListener('click', closeEditModal);
+        el.editModal.addEventListener('click', (e) => {
+          if (e.target === el.editModal) closeEditModal();
+        });
+        el.editItemsTextarea.addEventListener('input', updateEditCounter);
+
+        el.btnResetDefaultItems.addEventListener('click', () => {
+          el.editItemsTextarea.value = DEFAULT_ITEMS.join('\n');
+          updateEditCounter();
+        });
+
+        el.btnSaveEdit.addEventListener('click', () => {
+          const parsed = parseTextareaItems();
+          if (parsed.length < TOTAL_CELLS) {
+            updateEditCounter();
+            return;
+          }
+          state.items = parsed;
+          saveState();
+          renderBoard();
+          closeEditModal();
+          showToast(`Lista salva com ${parsed.length} itens!`);
+        });
+
+        // Copiar link da cartela
+        el.btnCopyLink.addEventListener('click', () => {
+          try {
+            const url = new URL(window.location.href);
+            const name = state.playerName.trim();
+            if (name) {
+              url.searchParams.set('player', name);
+            } else {
+              url.searchParams.delete('player');
+            }
+            url.searchParams.set('seed', String(state.seed));
+            copyToClipboard(url.toString(), 'Link da cartela copiado!');
+          } catch (err) {
+            console.error('Erro ao montar URL:', err);
+            copyToClipboard(window.location.href, 'Link copiado!');
+          }
+        });
+
+        // Copiar resumo em texto para Discord / WhatsApp
+        el.btnCopySummary.addEventListener('click', () => {
+          const marks = getCurrentMarks();
+          const { markedCount, bingoCount } = evaluateBoard(marks);
+          const name = state.playerName.trim() || 'Anônimo';
+
+          const gridLines = [];
+          for (let r = 0; r < GRID_SIZE; r++) {
+            let rowStr = '';
+            for (let c = 0; c < GRID_SIZE; c++) {
+              rowStr += marks[r * GRID_SIZE + c] ? '■ ' : '□ ';
+            }
+            gridLines.push(rowStr.trim());
+          }
+
+          const markedNames = currentBoardItems
+            .filter((_, idx) => marks[idx])
+            .map((item) => `• ${item}`);
+
+          const summaryParts = [
+            `CAPIVARINHAS BINGUS — TGA 4x4`,
+            `Jogador: ${name}`,
+            `Marcados: ${markedCount}/${TOTAL_CELLS} | Bingos: ${bingoCount}`,
+            '',
+            ...gridLines
+          ];
+
+          if (markedNames.length > 0) {
+            summaryParts.push('', 'Itens marcados:', ...markedNames);
+          }
+
+          copyToClipboard(summaryParts.join('\n'), 'Resumo copiado!');
+        });
+
+        // Exportar PDF
+        el.btnExportPDF.addEventListener('click', exportToPDF);
 
         // Fechar modais com ESC
         document.addEventListener('keydown', (e) => {
@@ -1054,12 +1003,12 @@
 
       function init() {
         loadState();
-        dom.playerNameInput.value = state.playerName;
+        el.playerNameInput.value = state.playerName;
         bindEvents();
         renderBoard();
       }
 
-      window.addEventListener('DOMContentLoaded', init);
+      init();
     })();
   </script>
 </body>
